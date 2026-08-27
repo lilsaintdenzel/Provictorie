@@ -7,6 +7,7 @@ import harmonyOwhor from '../assets/harmony-owhor.jpg';
 import luckyFavour from '../assets/lucky-favour.jpg';
 import carolinePalavicino from '../assets/caroline-palavicino.jpg';
 import kanuMegha from '../assets/kanu-megha.jpg';
+import sanviRana from '../assets/sanvi-rana.jpg';
 
 const People: React.FC = () => {
   return (
@@ -87,6 +88,17 @@ const People: React.FC = () => {
           />
           <h6 className="mb-0"><strong>Lucky Boo Favour</strong></h6>
           <small className="text-muted">Research Intern</small>
+        </div>
+        <div className="col-md-4 mb-4 text-center">
+          <img
+            src={sanviRana}
+            alt="Sanvi Rana"
+            className="rounded-circle mb-2"
+            style={{ width: '150px', height: '150px', objectFit: 'cover', objectPosition: 'top center' }}
+          />
+          <h6 className="mb-0"><strong>Sanvi Rana</strong></h6>
+          <small className="text-muted d-block">Research Intern</small>
+          <small className="text-muted d-block" style={{ fontSize: '0.75rem' }}>Central Peel Secondary School, Canada</small>
         </div>
       </div>
 
