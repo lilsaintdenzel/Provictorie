@@ -6,6 +6,7 @@ import emmanuelFrank from '../assets/emmanuel-frank.jpg';
 import harmonyOwhor from '../assets/harmony-owhor.jpg';
 import luckyFavour from '../assets/lucky-favour.jpg';
 import carolinePalavicino from '../assets/caroline-palavicino.jpg';
+import kanuMegha from '../assets/kanu-megha.jpg';
 
 const People: React.FC = () => {
   return (
@@ -100,6 +101,17 @@ const People: React.FC = () => {
           />
           <h6 className="mb-0"><strong>Dr. Caroline Palavicino-Maggio</strong></h6>
           <small className="text-muted">Collaborator</small>
+        </div>
+        <div className="col-md-4 mb-4 text-center">
+          <img
+            src={kanuMegha}
+            alt="Dr. Kanu Megha"
+            className="rounded-circle mb-2"
+            style={{ width: '150px', height: '150px', objectFit: 'cover', objectPosition: 'top center' }}
+          />
+          <h6 className="mb-0"><strong>Dr. Kanu Megha</strong></h6>
+          <small className="text-muted d-block">Collaborator</small>
+          <small className="text-muted d-block">Dubai, UAE</small>
         </div>
       </div>
     </div>
