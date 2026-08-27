@@ -89,7 +89,7 @@ const People: React.FC = () => {
         </div>
       </div>
 
-      <h2 className="mt-4">Board of Directors</h2>
+      <h2 className="mt-4">Collaborators</h2>
       <div className="row mt-3">
         <div className="col-md-4 mb-4 text-center">
           <img
@@ -99,7 +99,7 @@ const People: React.FC = () => {
             style={{ width: '150px', height: '150px', objectFit: 'cover', objectPosition: 'top center' }}
           />
           <h6 className="mb-0"><strong>Dr. Caroline Palavicino-Maggio</strong></h6>
-          <small className="text-muted">Board of Director</small>
+          <small className="text-muted">Collaborator</small>
         </div>
       </div>
     </div>
