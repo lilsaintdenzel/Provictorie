@@ -4,8 +4,19 @@ import gallery2 from '../assets/gallery-2.jpg';
 import gallery3 from '../assets/gallery-3.jpg';
 import gallery4 from '../assets/gallery-4.jpg';
 import gallery5 from '../assets/gallery-5.jpg';
+import isnGroup from '../assets/isn-school-group.jpg';
+import isnOpening from '../assets/isn-school-opening.jpg';
+import isnLecture from '../assets/isn-school-lecture.jpg';
+import isnLab from '../assets/isn-school-lab.jpg';
+import isnPractical from '../assets/isn-school-practical.jpg';
+import isnWomen from '../assets/isn-school-women.jpg';
+import isnPanel from '../assets/isn-school-panel.jpg';
+import isnAward from '../assets/isn-school-award.jpg';
 
-const images = [gallery1, gallery2, gallery3, gallery4, gallery5];
+const images = [
+  gallery1, gallery2, gallery3, gallery4, gallery5,
+  isnGroup, isnOpening, isnLecture, isnLab, isnPractical, isnWomen, isnPanel, isnAward,
+];
 
 const Gallery: React.FC = () => {
   const [active, setActive] = useState(0);
