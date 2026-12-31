@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import isnGroup from '../assets/isn-school-group.jpg';
 import isnOpening from '../assets/isn-school-opening.jpg';
 import isnCeremony from '../assets/isn-school-ceremony.jpg';
@@ -16,34 +16,99 @@ import isnClosing from '../assets/isn-school-closing.jpg';
 
 const accent = '#A64D79';
 
+/* ── Lightbox ── */
+interface LightboxState { src: string; alt: string }
+
+const Lightbox: React.FC<{ item: LightboxState; onClose: () => void }> = ({ item, onClose }) => {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      onClick={onClose}
+      style={{
+        position: 'fixed', inset: 0, zIndex: 9999,
+        background: 'rgba(0,0,0,0.88)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        cursor: 'zoom-out',
+      }}
+    >
+      <button
+        onClick={onClose}
+        style={{
+          position: 'absolute', top: '16px', right: '20px',
+          background: 'none', border: 'none', color: '#fff',
+          fontSize: '2rem', lineHeight: 1, cursor: 'pointer',
+        }}
+        aria-label="Close"
+      >×</button>
+      <img
+        src={item.src}
+        alt={item.alt}
+        onClick={e => e.stopPropagation()}
+        style={{
+          maxWidth: '92vw', maxHeight: '90vh',
+          objectFit: 'contain', borderRadius: '6px',
+          cursor: 'default', boxShadow: '0 8px 40px rgba(0,0,0,0.6)',
+        }}
+      />
+      {item.alt && (
+        <p style={{
+          position: 'absolute', bottom: '16px', left: 0, right: 0,
+          textAlign: 'center', color: 'rgba(255,255,255,0.75)',
+          fontSize: '0.85rem', padding: '0 16px',
+        }}>{item.alt}</p>
+      )}
+    </div>
+  );
+};
+
+/* ── Sub-components ── */
 const SectionHeading: React.FC<{ title: string }> = ({ title }) => (
   <h2 style={{ color: accent, borderBottom: `2px solid ${accent}`, paddingBottom: '6px', marginTop: '48px', marginBottom: '20px' }}>
     {title}
   </h2>
 );
 
-const PhotoGrid: React.FC<{ photos: { src: string; alt: string }[] }> = ({ photos }) => (
+interface PhotoGridProps {
+  photos: { src: string; alt: string }[];
+  onOpen: (item: LightboxState) => void;
+}
+const PhotoGrid: React.FC<PhotoGridProps> = ({ photos, onOpen }) => (
   <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(photos.length, 3)}, 1fr)`, gap: '10px', margin: '20px 0' }}>
     {photos.map((p, i) => (
-      <img key={i} src={p.src} alt={p.alt}
-        style={{ width: '100%', height: '220px', objectFit: 'cover', borderRadius: '6px' }} />
+      <img
+        key={i} src={p.src} alt={p.alt}
+        onClick={() => onOpen(p)}
+        style={{ width: '100%', height: '220px', objectFit: 'cover', borderRadius: '6px', cursor: 'zoom-in' }}
+      />
     ))}
   </div>
 );
 
 const Quote: React.FC<{ text: string; from: string }> = ({ text, from }) => (
-  <blockquote style={{
-    borderLeft: `4px solid ${accent}`, paddingLeft: '16px',
-    margin: '20px 0', color: '#444',
-  }}>
+  <blockquote style={{ borderLeft: `4px solid ${accent}`, paddingLeft: '16px', margin: '20px 0', color: '#444' }}>
     <p style={{ fontStyle: 'italic', marginBottom: '4px' }}>"{text}"</p>
     <small style={{ color: '#777' }}>— {from}</small>
   </blockquote>
 );
 
+/* ── Page ── */
 const ISNSchool2026: React.FC = () => {
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const open = useCallback((item: LightboxState) => setLightbox(item), []);
+  const close = useCallback(() => setLightbox(null), []);
+
   return (
     <div style={{ maxWidth: '860px', margin: '0 auto' }}>
+      {lightbox && <Lightbox item={lightbox} onClose={close} />}
 
       {/* Header */}
       <div style={{ textAlign: 'center', padding: '32px 0 16px' }}>
@@ -59,8 +124,11 @@ const ISNSchool2026: React.FC = () => {
       </div>
 
       {/* Cover photo */}
-      <img src={isnGroup} alt="ISN School 2026 participants and faculty"
-        style={{ width: '100%', borderRadius: '8px', maxHeight: '420px', objectFit: 'cover', objectPosition: 'top' }} />
+      <img
+        src={isnGroup} alt="ISN School 2026 participants and faculty"
+        onClick={() => open({ src: isnGroup, alt: 'ISN School 2026 participants and faculty' })}
+        style={{ width: '100%', borderRadius: '8px', maxHeight: '420px', objectFit: 'cover', objectPosition: 'top', cursor: 'zoom-in' }}
+      />
       <p style={{ textAlign: 'center', color: '#888', fontSize: '0.85rem', marginTop: '6px' }}>
         Participants and faculty at the opening ceremony.
       </p>
@@ -98,7 +166,7 @@ const ISNSchool2026: React.FC = () => {
         Registration and welcome materials were distributed alongside a refreshing tea break before the formal
         programme began.
       </p>
-      <PhotoGrid photos={[
+      <PhotoGrid onOpen={open} photos={[
         { src: isnArrival, alt: 'Participants arriving at Port Harcourt airport' },
         { src: isnOpening, alt: 'Large group photo at the opening banner' },
       ]} />
@@ -111,7 +179,7 @@ const ISNSchool2026: React.FC = () => {
         banner — bearing the logos of all partner institutions — served as the backdrop for group
         photographs that marked the start of the week.
       </p>
-      <PhotoGrid photos={[
+      <PhotoGrid onOpen={open} photos={[
         { src: isnCeremony, alt: 'Faculty group photo at the ISN School banner' },
         { src: isnGroup, alt: 'All participants and faculty' },
       ]} />
@@ -133,7 +201,7 @@ const ISNSchool2026: React.FC = () => {
         Keynote lectures were delivered both in-person and online, including a keynote by
         Prof. Cahir O'Kane (University of Cambridge) via live stream.
       </p>
-      <PhotoGrid photos={[
+      <PhotoGrid onOpen={open} photos={[
         { src: isnLecture, alt: 'Lecture session in progress' },
         { src: isnFocusgroup, alt: 'Participants working in groups' },
       ]} />
@@ -146,7 +214,7 @@ const ISNSchool2026: React.FC = () => {
         brain dissection and staining. Faculty from VIB-KU Leuven and Harvard Medical School
         led participants through each protocol.
       </p>
-      <PhotoGrid photos={[
+      <PhotoGrid onOpen={open} photos={[
         { src: isnLab, alt: 'Lab practical — fly handling and microscopy' },
         { src: isnPractical, alt: 'Lab practical — DNA extraction' },
       ]} />
@@ -158,7 +226,7 @@ const ISNSchool2026: React.FC = () => {
         to open-source hardware and 3D printing for making low-cost laboratory tools — a skill
         directly applicable to under-resourced research settings across Africa.
       </p>
-      <PhotoGrid photos={[
+      <PhotoGrid onOpen={open} photos={[
         { src: isn3dprint, alt: '3D printing practical session' },
       ]} />
 
@@ -169,7 +237,7 @@ const ISNSchool2026: React.FC = () => {
         share experiences, discuss challenges in academic careers, and build networks of mutual support.
         The session was facilitated by senior women faculty and drew enthusiastic participation.
       </p>
-      <PhotoGrid photos={[
+      <PhotoGrid onOpen={open} photos={[
         { src: isnWomen, alt: 'Women in Neuroscience luncheon' },
         { src: isnSocial, alt: 'Faculty and participants at the social outing' },
       ]} />
@@ -191,8 +259,11 @@ const ISNSchool2026: React.FC = () => {
         <strong> African Drosophila Neurogenetics Network (ADNN)</strong> — a platform for
         ongoing collaboration, mentorship and annual training across the continent.
       </p>
-      <img src={isnPanel} alt="Panel discussion"
-        style={{ width: '100%', borderRadius: '8px', maxHeight: '360px', objectFit: 'cover', margin: '12px 0' }} />
+      <img
+        src={isnPanel} alt="Panel discussion on building neuroscience capacity in Africa"
+        onClick={() => open({ src: isnPanel, alt: 'Panel discussion on building neuroscience capacity in Africa' })}
+        style={{ width: '100%', borderRadius: '8px', maxHeight: '360px', objectFit: 'cover', margin: '12px 0', cursor: 'zoom-in' }}
+      />
       <p style={{ textAlign: 'center', color: '#888', fontSize: '0.85rem' }}>Panel discussion on building neuroscience capacity in Africa.</p>
 
       {/* Awards */}
@@ -202,9 +273,9 @@ const ISNSchool2026: React.FC = () => {
         presentation of awards for outstanding contributions during the school. A closing dinner
         brought together the entire cohort for a celebratory evening.
       </p>
-      <PhotoGrid photos={[
+      <PhotoGrid onOpen={open} photos={[
         { src: isnAward, alt: 'Award presentation ceremony' },
-        { src: isnClosing, alt: 'Closing ceremony award' },
+        { src: isnClosing, alt: 'Closing ceremony award presentation' },
       ]} />
 
       {/* Impact */}
@@ -217,22 +288,10 @@ const ISNSchool2026: React.FC = () => {
         <em> Drosophila</em> model at the University of Port Harcourt.
       </p>
 
-      <Quote
-        text="My experience at the ISN School was very enriching, both scientifically and personally."
-        from="University of Dschang, Cameroon"
-      />
-      <Quote
-        text="A capacity-building experience for neuroscientists. Do not hesitate to apply."
-        from="University of Port Harcourt, Nigeria"
-      />
-      <Quote
-        text="It was an exhilarating and memorable experience for me."
-        from="Lead City University, Nigeria"
-      />
-      <Quote
-        text="The school exceeded my expectations in every way. The balance of theory and practice was perfect."
-        from="University of Nairobi, Kenya"
-      />
+      <Quote text="My experience at the ISN School was very enriching, both scientifically and personally." from="University of Dschang, Cameroon" />
+      <Quote text="A capacity-building experience for neuroscientists. Do not hesitate to apply." from="University of Port Harcourt, Nigeria" />
+      <Quote text="It was an exhilarating and memorable experience for me." from="Lead City University, Nigeria" />
+      <Quote text="The school exceeded my expectations in every way. The balance of theory and practice was perfect." from="University of Nairobi, Kenya" />
 
       {/* Faculty */}
       <SectionHeading title="Faculty" />
@@ -269,13 +328,11 @@ const ISNSchool2026: React.FC = () => {
       {/* Download */}
       <div style={{ textAlign: 'center', margin: '48px 0 24px', padding: '24px', background: '#f8f0f4', borderRadius: '8px' }}>
         <p style={{ marginBottom: '12px', color: '#555' }}>Download the full report as a PDF</p>
-        <a href="/ISN_School_2026_Report.pdf" download
-          className="btn"
+        <a href="/ISN_School_2026_Report.pdf" download className="btn"
           style={{ backgroundColor: accent, color: '#fff', padding: '8px 24px' }}>
           Download PDF Report
         </a>
       </div>
-
     </div>
   );
 };
