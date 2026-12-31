@@ -13,16 +13,27 @@ import isnWomen from '../assets/isn-school-women.jpg';
 import isnPanel from '../assets/isn-school-panel.jpg';
 import isnAward from '../assets/isn-school-award.jpg';
 
-const images = [
-  gallery1, gallery2, gallery3, gallery4, gallery5,
-  isnGroup, isnOpening, isnLecture, isnLab, isnPractical, isnWomen, isnPanel, isnAward,
+const slides = [
+  { src: gallery1, caption: '' },
+  { src: gallery2, caption: '' },
+  { src: gallery3, caption: '' },
+  { src: gallery4, caption: '' },
+  { src: gallery5, caption: '' },
+  { src: isnGroup, caption: 'ISN School 2026 — Participants and faculty at the opening ceremony, University of Port Harcourt, Nigeria.' },
+  { src: isnOpening, caption: 'ISN School 2026 — Group photograph at the opening ceremony.' },
+  { src: isnLecture, caption: 'ISN School 2026 — Lecture session on Drosophila neurogenetics and brain health.' },
+  { src: isnLab, caption: 'ISN School 2026 — Laboratory practical: fly handling and brain dissection.' },
+  { src: isnPractical, caption: 'ISN School 2026 — Laboratory practical: DNA extraction and gel electrophoresis.' },
+  { src: isnWomen, caption: 'ISN School 2026 — Women in Neuroscience luncheon and mentorship circle.' },
+  { src: isnPanel, caption: 'ISN School 2026 — Panel discussion: building a neuroscience research community in Africa.' },
+  { src: isnAward, caption: 'ISN School 2026 — Award and certificate presentation ceremony.' },
 ];
 
 const Gallery: React.FC = () => {
   const [active, setActive] = useState(0);
 
-  const prev = () => setActive((i) => (i - 1 + images.length) % images.length);
-  const next = () => setActive((i) => (i + 1) % images.length);
+  const prev = () => setActive((i) => (i - 1 + slides.length) % slides.length);
+  const next = () => setActive((i) => (i + 1) % slides.length);
 
   useEffect(() => {
     const timer = setInterval(next, 3000);
@@ -71,14 +82,23 @@ const Gallery: React.FC = () => {
       <h2 className="mt-4 mb-3">Photo Gallery</h2>
       <div id="galleryCarousel" className="carousel slide" data-bs-ride="false">
         <div className="carousel-inner rounded" style={{ maxHeight: '480px', backgroundColor: '#000' }}>
-          {images.map((src, i) => (
-            <div key={i} className={`carousel-item${i === active ? ' active' : ''}`}>
+          {slides.map(({ src, caption }, i) => (
+            <div key={i} className={`carousel-item${i === active ? ' active' : ''}`} style={{ position: 'relative' }}>
               <img
                 src={src}
                 className="d-block mx-auto"
-                alt={`Gallery photo ${i + 1}`}
+                alt={caption || `Gallery photo ${i + 1}`}
                 style={{ maxHeight: '480px', width: '100%', objectFit: 'contain' }}
               />
+              {caption && (
+                <div style={{
+                  position: 'absolute', bottom: 0, left: 0, right: 0,
+                  background: 'rgba(0,0,0,0.55)', color: '#fff',
+                  padding: '8px 16px', fontSize: '0.85rem', textAlign: 'center',
+                }}>
+                  {caption}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -103,7 +123,7 @@ const Gallery: React.FC = () => {
         </button>
 
         <div className="carousel-indicators" style={{ position: 'static', marginTop: '10px' }}>
-          {images.map((_, i) => (
+          {slides.map((_, i) => (
             <button
               key={i}
               type="button"
