@@ -1,4 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+
+const accent = '#A64D79';
 
 const reports = [
   {
@@ -9,6 +12,7 @@ const reports = [
       'Covers lectures, lab practicals, computational training, 3D printing, Women in Neuroscience, panel discussions and participant impact. ' +
       '61 participants from 8 African countries plus 23 virtual attendees.',
     date: 'October 2026',
+    link: '/reports/isn-school-2026',
     pdf: '/ISN_School_2026_Report.pdf',
   },
 ];
@@ -27,10 +31,7 @@ const Reports: React.FC = () => {
             <div className="card-body">
               <div className="d-flex flex-wrap align-items-start justify-content-between gap-3">
                 <div style={{ flex: 1 }}>
-                  <span
-                    className="badge mb-2"
-                    style={{ backgroundColor: '#A64D79', color: '#fff' }}
-                  >
+                  <span className="badge mb-2" style={{ backgroundColor: accent, color: '#fff' }}>
                     {r.badge}
                   </span>
                   <h4 className="card-title mb-1">{r.title}</h4>
@@ -38,37 +39,25 @@ const Reports: React.FC = () => {
                   <p className="card-text">{r.description}</p>
                 </div>
                 <div className="d-flex flex-column gap-2" style={{ minWidth: '150px' }}>
-                  <a
-                    href={r.pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    to={r.link}
                     className="btn btn-sm"
-                    style={{ backgroundColor: '#A64D79', color: '#fff' }}
+                    style={{ backgroundColor: accent, color: '#fff' }}
                   >
-                    View PDF
-                  </a>
+                    Read Report
+                  </Link>
                   <a
                     href={r.pdf}
                     download
                     className="btn btn-sm btn-outline-secondary"
                   >
-                    Download
+                    Download PDF
                   </a>
                 </div>
               </div>
             </div>
           </div>
         ))}
-      </div>
-
-      <div className="mt-4 p-4 rounded" style={{ backgroundColor: '#f8f0f4' }}>
-        <h5 style={{ color: '#A64D79' }}>Embed Preview</h5>
-        <iframe
-          src="/ISN_School_2026_Report.pdf"
-          title="ISN School 2026 Report"
-          width="100%"
-          style={{ height: '75vh', border: 'none', borderRadius: '8px' }}
-        />
       </div>
     </div>
   );
