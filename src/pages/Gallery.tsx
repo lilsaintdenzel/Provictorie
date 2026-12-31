@@ -57,28 +57,6 @@ const Gallery: React.FC = () => {
         </div>
       </div>
 
-      <h2 className="mt-4 mb-3">Reports</h2>
-      <div className="card mb-4">
-        <div className="card-body d-flex align-items-center justify-content-between flex-wrap gap-3">
-          <div>
-            <span className="badge mb-2" style={{ backgroundColor: '#A64D79', color: '#fff' }}>ISN School 2026</span>
-            <h5 className="card-title mb-1">Neurogenetics for Brain Health — School Report</h5>
-            <p className="card-text text-muted mb-0" style={{ fontSize: '0.9rem' }}>
-              Full report from the ISN School held 25–31 October 2026 at the University of Port Harcourt, Nigeria. Covers lectures, practicals, women in neuroscience, panel discussions and participant impact.
-            </p>
-          </div>
-          <a
-            href="/ISN_School_2026_Report.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-sm"
-            style={{ backgroundColor: '#A64D79', color: '#fff', whiteSpace: 'nowrap' }}
-          >
-            View Report (PDF)
-          </a>
-        </div>
-      </div>
-
       <h2 className="mt-4 mb-3">Photo Gallery</h2>
       <div id="galleryCarousel" className="carousel slide" data-bs-ride="false">
         <div className="carousel-inner rounded" style={{ maxHeight: '480px', backgroundColor: '#000' }}>

@@ -50,6 +50,9 @@ const Navbar: React.FC = () => {
               <Link className={`nav-link${location.pathname === '/equipment' ? ' active' : ''}`} to="/equipment" onClick={close}>Resources & Equipment</Link>
             </li>
             <li className="nav-item">
+              <Link className={`nav-link${location.pathname === '/reports' ? ' active' : ''}`} to="/reports" onClick={close}>Reports</Link>
+            </li>
+            <li className="nav-item">
               <Link className={`nav-link${location.pathname === '/contact' ? ' active' : ''}`} to="/contact" onClick={close}>Contact</Link>
             </li>
           </ul>
